@@ -92,6 +92,8 @@ func (u *upstream) lastPath() string {
 // newRouter starts the router against mock upstreams.
 func newRouter(t *testing.T, configText string, env map[string]string) (*Router, *bytes.Buffer) {
 	t.Helper()
+	// Keep the user's installed catalog out of mock routing tests.
+	t.Setenv("XDG_DATA_HOME", t.TempDir())
 	cfg, err := config.Parse([]byte(configText))
 	if err != nil {
 		t.Fatalf("config: %v\n%s", err, configText)
