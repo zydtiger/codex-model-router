@@ -5,6 +5,13 @@ released section verbatim into the corresponding GitHub release notes.
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-11
+
+### Fixed
+
+- Honor `settings.catalog.native_catalog_file` in the Home Manager module.
+  Omit it or leave it empty to use the bundled Codex catalog.
+
 ## [0.3.2] - 2026-11-11
 
 ### Added

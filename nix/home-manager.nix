@@ -29,7 +29,7 @@ let
         export HOME="$TMPDIR/home"
         mkdir -p "$HOME" "$out"
         jq --arg output "$out/catalog.json" \
-          '.catalog.native_catalog_file = "" | .catalog.output_file = $output' \
+          '.catalog.output_file = $output' \
           ${settingsFile} > "$out/config.json"
         codex-model-router catalog generate --config "$out/config.json" \
           --codex ${cfg.codexPackage}/bin/codex
@@ -60,8 +60,8 @@ in
       inherit (json) type;
       description = ''
         Router configuration, as in docs/configuration.md. The module sets
-        `catalog.output_file` and clears `catalog.native_catalog_file`: the
-        catalog is generated from `codexPackage` into the Nix store.
+        `catalog.output_file` in the Nix store. Set `catalog.native_catalog_file`
+        to a Nix store path to override the bundled catalog from `codexPackage`.
       '';
     };
   };
